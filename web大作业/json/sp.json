@@ -1,0 +1,112 @@
+[
+  {
+    "id": "1001",
+    "name": "韩国女chocker项圈",
+    "intro": "简约百搭，舒适亲肤",
+    "price": 51,
+    "stock": 500,
+    "categoryId": "c001",
+    "imgName": "pimg/chocker01.jpg",
+    "color": "黑色",
+    "size": "均码"
+  },
+  {
+    "id": "1002",
+    "name": "纯银黑色网chocker",
+    "intro": "纯银材质，潮流个性",
+    "price": 49,
+    "stock": 300,
+    "categoryId": "c001",
+    "imgName": "pimg/chocker02.jpg",
+    "color": "黑色",
+    "size": "均码"
+  },
+  {
+    "id": "1003",
+    "name": "森系少女心chocker",
+    "intro": "甜美可爱，森系风格",
+    "price": 19.8,
+    "stock": 1000,
+    "categoryId": "c001",
+    "imgName": "pimg/chocker03.jpg",
+    "color": "银色",
+    "size": "均码"
+  },
+  {
+    "id": "2001",
+    "name": "智能手机Pro",
+    "intro": "大屏长续航，日常必备",
+    "price": 3999,
+    "stock": 120,
+    "categoryId": "c002",
+    "imgName": "pimg/phone01.jpg",
+    "color": "黑/白/蓝",
+    "spec": "8GB+256GB"
+  },
+  {
+    "id": "2002",
+    "name": "超薄笔记本电脑",
+    "intro": "轻薄便携，办公学习",
+    "price": 5999,
+    "stock": 85,
+    "categoryId": "c003",
+    "imgName": "pimg/laptop01.jpg",
+    "color": "银/灰",
+    "spec": "16G+512G"
+  },
+  {
+    "id": "2003",
+    "name": "纯棉四件套",
+    "intro": "亲肤透气，不易起球",
+    "price": 299,
+    "stock": 200,
+    "categoryId": "c004",
+    "imgName": "pimg/bedding01.jpg",
+    "color": "浅灰/米白",
+    "spec": "1.8m床"
+  },
+  {
+    "id": "2004",
+    "name": "不粘锅炒锅",
+    "intro": "少油烟，易清洗",
+    "price": 159,
+    "stock": 150,
+    "categoryId": "c005",
+    "imgName": "pimg/pan01.jpg",
+    "color": "黑色",
+    "spec": "32cm"
+  },
+  {
+    "id": "2005",
+    "name": "纯棉短袖T恤",
+    "intro": "透气吸汗，日常百搭",
+    "price": 89,
+    "stock": 350,
+    "categoryId": "c006",
+    "imgName": "pimg/tshirt01.jpg",
+    "color": "白/黑/粉",
+    "size": "M/L/XL"
+  },
+  {
+    "id": "2006",
+    "name": "无线蓝牙耳机",
+    "intro": "降噪长续航，音质清晰",
+    "price": 299,
+    "stock": 180,
+    "categoryId": "c008",
+    "imgName": "pimg/headphone01.jpg",
+    "color": "白/黑",
+    "spec": "蓝牙V5.2"
+  },
+  {
+    "id": "2007",
+    "name": "LED护眼台灯",
+    "intro": "多档调光，保护视力",
+    "price": 99,
+    "stock": 220,
+    "categoryId": "c009",
+    "imgName": "pimg/lamp01.jpg",
+    "color": "白/浅灰",
+    "spec": "3档亮度"
+  }
+]

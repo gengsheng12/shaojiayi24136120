@@ -1,0 +1,180 @@
+h2 {
+    color: #2d3436;
+    font-weight: 600;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 30px !important;
+}
+
+h4 {
+    color: #444;
+    font-weight: 600;
+    margin-bottom: 20px !important;
+    position: relative;
+    padding-left: 12px;
+}
+
+h4::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 20px;
+    background-color: #007bff;
+    border-radius: 2px;
+}
+
+/* 订单商品清单 */
+#orderGoodsList {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.order-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #f0f2f5;
+}
+
+.order-item h6 {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+/* 收货地址样式 */
+.address-card {
+    background-color: #fff;
+    border: 2px solid #e5e9f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    height: 100%;
+}
+
+.address-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    border-color: #d0d7e3;
+}
+
+.address-card.active {
+    border-color: #007bff;
+    background-color: #f8fbff;
+}
+
+.address-card.active::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #007bff;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 18px;
+}
+
+.address-card {
+    position: relative;
+}
+
+.address-title {
+    color: #007bff;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* 订单总计样式 */
+.order-total {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.order-total div {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.order-total div:last-child {
+    border-bottom: none;
+    padding-top: 16px;
+}
+
+.total-price {
+    color: #dc3545;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* 支付按钮区域 */
+.pay-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#payBtn {
+    padding: 12px 48px;
+    font-size: 1.1rem;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .address-card.active::after {
+        top: 10px;
+        right: 10px;
+        font-size: 16px;
+    }
+    
+    .order-item {
+        text-align: center;
+    }
+    
+    .order-item-img {
+        margin: 0 auto 12px;
+    }
+    
+    #payBtn {
+        width: 100%;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h4 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .address-card {
+        padding: 16px;
+    }
+    
+    .order-total {
+        padding: 16px;
+    }
+    
+    .order-item {
+        padding: 12px 0;
+    }
+}

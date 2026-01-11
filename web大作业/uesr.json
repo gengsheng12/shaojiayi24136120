@@ -1,0 +1,17 @@
+[
+    {
+        "username": "zhangsan",
+        "password": "2022@usx",
+        "name": "张三"
+    },
+    {
+        "username": "lisi",
+        "password": "2022@usx",
+        "name": "李四"
+    },
+    {
+        "username": "wangwu",
+        "password": "123456",
+        "name": "王五"
+    }
+]

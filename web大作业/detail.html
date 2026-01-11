@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 乐享购</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏（复用首页导航） -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="乐享购Logo" width="40" height="40" class="d-inline-block align-text-top">
+                乐享购
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            商品分类
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="list.html?category=electronics">电子产品</a></li>
+                            <li><a class="dropdown-item" href="list.html?category=clothes">服装鞋帽</a></li>
+                            <li><a class="dropdown-item" href="list.html?category=home">家居用品</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="list.html">全部商品</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="search.html" class="btn btn-outline-light me-2"><i class="fas fa-search"></i> 搜索</a>
+                    <a href="login.html" class="btn btn-outline-light me-2">登录</a>
+                    <a href="cart.html" class="btn btn-warning"><i class="fas fa-shopping-cart"></i> 购物车 <span class="badge bg-danger">3</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 商品详情 -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- 商品图片 -->
+                <div class="col-md-6">
+                    <img src="images/product1.jpg" class="img-fluid rounded shadow" alt="无线蓝牙耳机" id="productImg">
+                </div>
+                <!-- 商品信息 -->
+                <div class="col-md-6">
+                    <h1 class="mb-3" id="productName">无线蓝牙耳机</h1>
+                    <p class="text-muted mb-1">商品编号：<span id="productId">LX-2024001</span></p>
+                    <p class="h3 text-danger mb-3">¥<span id="productPrice">199.00</span></p>
+                    <hr>
+                    <p class="mb-4" id="productDesc">
+                        这款无线蓝牙耳机采用最新蓝牙5.3技术，连接稳定无延迟；40小时超长续航，单次使用8小时；主动降噪功能，隔绝环境噪音；人体工学设计，无感佩戴，适合运动、办公、出行等多种场景。
+                    </p>
+                    <!-- 购买数量 -->
+                    <div class="mb-4">
+                        <label class="form-label">购买数量：</label>
+                        <div class="input-group w-25">
+                            <button class="btn btn-outline-secondary" type="button" id="minusBtn">-</button>
+                            <input type="number" class="form-control text-center" id="buyCount" value="1" min="1">
+                            <button class="btn btn-outline-secondary" type="button" id="plusBtn">+</button>
+                        </div>
+                    </div>
+                    <!-- 加入购物车按钮 -->
+                    <button class="btn btn-warning btn-lg me-3" id="addToCartBtn">
+                        <i class="fas fa-shopping-cart"></i> 加入购物车
+                    </button>
+                    <a href="cart.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-check"></i> 立即结算
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 计科241-24136120-邵嘉仪</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // 1. 定义商品库存数据（模拟数据库中的库存）
+        const productStock = {
+            'LX-2024001': 50,  // 蓝牙耳机库存
+            'LX-2024002': 100, // T恤库存
+            'LX-2024003': 30   // 加湿器库存
+        };
+
+        // 2. 初始化购物车（从本地存储读取，没有则创建空数组）
+        let cart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
+
+        // 3. 更新购物车数量显示的函数
+        function updateCartCount() {
+            // 计算购物车中所有商品的总数量
+            const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
+            // 更新页面上购物车的数字徽章
+            document.querySelector('.badge.bg-danger').textContent = totalCount;
+        }
+
+        // 4. 页面加载时先更新一次购物车数量
+        updateCartCount();
+
+        // 数量增减逻辑
+        const minusBtn = document.getElementById('minusBtn');
+        const plusBtn = document.getElementById('plusBtn');
+        const buyCount = document.getElementById('buyCount');
+
+        minusBtn.addEventListener('click', () => {
+            if (buyCount.value > 1) {
+                buyCount.value = parseInt(buyCount.value) - 1;
+            }
+        });
+
+        plusBtn.addEventListener('click', () => {
+            buyCount.value = parseInt(buyCount.value) + 1;
+        });
+        document.getElementById('addToCartBtn').addEventListener('click', () => {
+            // 1. 获取当前商品的关键信息
+            const productName = document.getElementById('productName').innerText;
+            const productId = document.getElementById('productId').innerText;
+            const productPrice = document.getElementById('productPrice').innerText;
+            const count = parseInt(document.getElementById('buyCount').value);
+            const stock = productStock[productId]; // 获取当前商品库存
+
+            // 2. 校验购买数量是否超过库存
+            if (count > stock) {
+                alert(`库存不足！当前商品库存仅${stock}件，请减少购买数量。`);
+                return; // 校验失败，终止后续操作
+            }
+
+            // 3. 检查商品是否已在购物车中
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+            if (existingItemIndex > -1) {
+                // 商品已存在，更新数量
+                cart[existingItemIndex].count += count;
+            } else {
+                // 商品不存在，添加到购物车
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    count: count
+                });
+            }
+
+            // 4. 保存购物车数据到本地存储
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+
+            // 5. 更新页面购物车数量显示
+            updateCartCount();
+
+            // 6. 提示用户添加成功
+            alert(`已将${count}件${productName}加入购物车！`);
+        });
+        buyCount.addEventListener('blur', () => {
+            let value = parseInt(buyCount.value);
+            const productId = document.getElementById('productId').innerText;
+            const stock = productStock[productId];
+
+            // 校验非数字/负数/0
+            if (isNaN(value) || value < 1) {
+                buyCount.value = 1;
+                return;
+            }
+
+            // 校验超过库存
+            if (value > stock) {
+                buyCount.value = stock;
+                alert(`库存仅${stock}件，已自动调整为最大可购买数量`);
+            }
+        });
+
+        // 根据URL参数加载不同商品信息（原有代码，未修改）
+        const urlParams = new URLSearchParams(window.location.search);
+        const productIdParam = urlParams.get('id');
+        if (productIdParam === '2') {
+            document.getElementById('productName').innerText = '夏季纯棉T恤';
+            document.getElementById('productId').innerText = 'LX-2024002';
+            document.getElementById('productPrice').innerText = '59.00';
+            document.getElementById('productDesc').innerText = '精选新疆长绒棉，柔软亲肤，透气吸汗；宽松版型不挑身材，多款颜色可选，日常穿搭必备。';
+            document.getElementById('productImg').src = 'images/product2.jpg';
+        } else if (productIdParam === '3') {
+            document.getElementById('productName').innerText = '家用加湿器';
+            document.getElementById('productId').innerText = 'LX-2024003';
+            document.getElementById('productPrice').innerText = '129.00';
+            document.getElementById('productDesc').innerText = '5L大容量水箱，无需频繁加水；静音运行不打扰休息；智能恒湿技术，自动调节室内湿度，呵护家人健康。';
+            document.getElementById('productImg').src = 'images/product3.jpg';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提交订单 - 我的商城</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== 通用样式（与首页保持一致） ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft Yahei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            color: #333;
+            background-color: #f5f7fa;
+            line-height: 1.5;
+        }
+
+        /* 导航栏样式（与首页一致） */
+        .navbar {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background-color: #fff !important;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #007bff !important;
+        }
+
+        .nav-link {
+            color: #555 !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #007bff !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .dropdown-item {
+            padding: 8px 16px;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f5f7fa;
+            color: #007bff;
+        }
+
+        /* 页脚样式（与首页一致） */
+        footer {
+            background-color: #2d3436 !important;
+        }
+
+        footer a {
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #007bff !important;
+        }
+
+        /* 按钮通用样式 */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+        }
+
+        /* ========== 订单页面专属样式 ========== */
+        /* 页面标题 */
+        h2 {
+            color: #2d3436;
+            font-weight: 600;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px !important;
+        }
+
+        h4 {
+            color: #444;
+            font-weight: 600;
+            margin-bottom: 20px !important;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        h4::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 20px;
+            background-color: #007bff;
+            border-radius: 2px;
+        }
+
+        /* 订单商品清单 */
+        #orderGoodsList {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #f0f2f5;
+        }
+
+        .order-item h6 {
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        /* 收货地址样式 */
+        .address-card {
+            background-color: #fff;
+            border: 2px solid #e5e9f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            height: 100%;
+        }
+
+        .address-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            border-color: #d0d7e3;
+        }
+
+        .address-card.active {
+            border-color: #007bff;
+            background-color: #f8fbff;
+        }
+
+        .address-card.active::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #007bff;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 18px;
+        }
+
+        .address-title {
+            color: #007bff;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* 订单总计样式 */
+        .order-total {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-total div {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .order-total div:last-child {
+            border-bottom: none;
+            padding-top: 16px;
+        }
+
+        .total-price {
+            color: #dc3545;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* 支付按钮区域 */
+        .pay-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        #payBtn {
+            padding: 12px 48px;
+            font-size: 1.1rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .address-card.active::after {
+                top: 10px;
+                right: 10px;
+                font-size: 16px;
+            }
+            
+            .order-item {
+                text-align: center;
+            }
+            
+            .order-item-img {
+                margin: 0 auto 12px;
+            }
+            
+            #payBtn {
+                width: 100%;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h4 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .address-card {
+                padding: 16px;
+            }
+            
+            .order-total {
+                padding: 16px;
+            }
+            
+            .order-item {
+                padding: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏（与首页保持一致） -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top mb-4">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">我的商城</a>
+            <!-- 导航菜单 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <!-- 下拉菜单（与首页一致）-->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            商品分类
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="goods-list.html?category=all">全部商品</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=electronics">电子产品</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=clothes">服装鞋帽</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=home">家居用品</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="goods-list.html?category=all">全部商品</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                            </svg>
+                            购物车
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 订单主体内容 -->
+    <div class="container py-5">
+        <h2 class="mb-4">提交订单</h2>
+
+        <!-- 订单商品清单 -->
+        <section class="mb-5">
+            <h4 class="mb-3">订单商品</h4>
+            <div id="orderGoodsList" class="border rounded p-3 bg-white">
+                <!-- 动态渲染商品列表 -->
+            </div>
+        </section>
+
+        <!-- 收货地址选择 -->
+        <section class="mb-5">
+            <h4 class="mb-3">收货地址</h4>
+            <div class="row" id="addressList">
+                <!-- 地址卡片1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="address-card active" data-id="1">
+                        <div class="address-title">默认地址</div>
+                        <div>收货人：张三</div>
+                        <div>手机号：13800138000</div>
+                        <div>地址：北京市朝阳区建国路88号 某某小区1号楼1单元101</div>
+                    </div>
+                </div>
+                <!-- 地址卡片2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="address-card" data-id="2">
+                        <div class="address-title">备用地址</div>
+                        <div>收货人：李四</div>
+                        <div>手机号：13900139000</div>
+                        <div>地址：上海市浦东新区张江高科技园区博云路2号</div>
+                    </div>
+                </div>
+                <!-- 地址卡片3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="address-card" data-id="3">
+                        <div class="address-title">办公地址</div>
+                        <div>收货人：王五</div>
+                        <div>手机号：13700137000</div>
+                        <div>地址：广州市天河区天河路385号壬丰大厦18层</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 订单总计 -->
+        <section class="mb-5">
+            <div class="order-total">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span>商品总价：</span>
+                    <span id="goodsTotal">¥0</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span>运费：</span>
+                    <span>¥0</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fs-5">订单总计：</span>
+                    <span class="total-price" id="orderTotal">¥0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 支付按钮区域 -->
+        <section class="pay-section">
+            <button class="btn btn-success btn-lg" id="payBtn">
+                <i class="fas fa-credit-card"></i> 立即支付
+            </button>
+        </section>
+    </div>
+
+    <!-- 页脚（与首页保持一致） -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 计科241-24136120-邵嘉仪</p>
+            <div class="mt-2">
+                <a href="#" class="text-white me-3"><i class="fab fa-weixin"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-weibo"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-qq"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS和Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // 1. 商品数据（与购物车页面保持一致）
+        const goodsData = [
+            { id: 1, name: "XX品牌智能手机Pro", price: 3999, category: "electronics", img: "images/phone-pro.jpg", desc: "6.7英寸大屏，5000mAh电池" },
+            { id: 2, name: "超薄笔记本电脑14寸", price: 5999, category: "electronics", img: "images/laptop.jpg", desc: "16G内存+512G固态，金属机身" },
+            { id: 3, name: "纯棉宽松短袖T恤", price: 89, category: "clothes", img: "images/product2.jpg", desc: "100%棉，透气吸汗，多色可选" },
+            { id: 4, name: "夏季薄款牛仔裤", price: 199, category: "clothes", img: "images/jeans.jpg", desc: "修身版型，弹力面料" },
+            { id: 5, name: "纯棉四件套床上用品", price: 299, category: "home", img: "images/bedding.jpg", desc: "1.8m床适用，亲肤透气" },
+            { id: 6, name: "厨房不粘锅炒锅", price: 159, category: "home", img: "images/pan.jpg", desc: "无油烟，电磁炉燃气灶通用" },
+            { id: 7, name: "无线蓝牙耳机", price: 299, category: "electronics", img: "images/product1.jpg", desc: "降噪功能，续航8小时" },
+            { id: 8, name: "LED护眼台灯", price: 99, category: "home", img: "images/desk-lamp.jpg", desc: "三档调光，无频闪" }
+        ];
+
+        // 2. 全局订单商品数据
+        let orderGoods = [];
+
+        // 3. 初始化订单商品（优先读取购物车数据，无则随机生成3-4个）
+        function initOrderGoods() {
+            // 从本地存储读取购物车数据
+            const cartFromStorage = localStorage.getItem('cartToOrder');
+            if (cartFromStorage) {
+                // 如果有购物车数据，直接使用
+                orderGoods = JSON.parse(cartFromStorage);
+                // 读取后清空本地存储（避免重复提交）
+                localStorage.removeItem('cartToOrder');
+            } else {
+                // 没有购物车数据时，随机生成3-4个
+                const tempList = [...goodsData];
+                orderGoods = [];
+                const goodsCount = Math.floor(Math.random() * 2) + 3; // 3-4个商品
+                
+                for (let i = 0; i < goodsCount; i++) {
+                    if (tempList.length === 0) break;
+                    const randomIndex = Math.floor(Math.random() * tempList.length);
+                    const selectedGoods = tempList.splice(randomIndex, 1)[0];
+                    const quantity = Math.floor(Math.random() * 3) + 1; // 1-3个数量
+                    orderGoods.push({
+                        ...selectedGoods,
+                        quantity: quantity
+                    });
+                }
+            }
+        }
+
+        // 4. 渲染订单商品列表
+        function renderOrderGoods() {
+            const orderGoodsListEl = document.getElementById('orderGoodsList');
+            const goodsTotalEl = document.getElementById('goodsTotal');
+            const orderTotalEl = document.getElementById('orderTotal');
+            
+            // 清空原有内容
+            orderGoodsListEl.innerHTML = '';
+
+            // 计算总价
+            let total = 0;
+
+            // 渲染每个商品
+            orderGoods.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                
+                orderGoodsListEl.innerHTML += `
+                    <div class="order-item row align-items-center" data-id="${item.id}">
+                        <div class="col-md-2">
+                            <img src="${item.img}" alt="${item.name}" class="order-item-img">
+                        </div>
+                        <div class="col-md-4">
+                            <h6>${item.name}</h6>
+                            <p class="text-muted small mb-0">${item.desc}</p>
+                        </div>
+                        <div class="col-md-2">
+                            <span>¥${item.price}</span>
+                        </div>
+                        <div class="col-md-2">
+                            <span>× ${item.quantity}</span>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="text-primary">¥${subtotal.toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 更新价格显示
+            goodsTotalEl.textContent = `¥${total.toFixed(2)}`;
+            orderTotalEl.textContent = `¥${total.toFixed(2)}`;
+        }
+
+        // 5. 地址选择功能
+        function bindAddressEvents() {
+            const addressCards = document.querySelectorAll('.address-card');
+            
+            addressCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // 移除所有卡片的active类
+                    addressCards.forEach(c => c.classList.remove('active'));
+                    // 给当前点击的卡片添加active类
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // 6. 支付按钮点击事件（提示订单金额和收货人信息）
+        function bindPayEvent() {
+            const payBtn = document.getElementById('payBtn');
+            
+            payBtn.addEventListener('click', function() {
+                // 获取选中的地址
+                const activeAddress = document.querySelector('.address-card.active');
+                const receiverName = activeAddress.querySelector('div:nth-child(2)').textContent.replace('收货人：', '');
+                const receiverPhone = activeAddress.querySelector('div:nth-child(3)').textContent.replace('手机号：', '');
+                const receiverAddress = activeAddress.querySelector('div:nth-child(4)').textContent.replace('地址：', '');
+                const totalAmount = document.getElementById('orderTotal').textContent;
+
+                // 格式化提示信息
+                const tipMessage = `
+订单提交成功！
+====================
+订单总金额：${totalAmount}
+收货人：${receiverName}
+联系电话：${receiverPhone}
+收货地址：${receiverAddress}
+====================
+感谢您的购买，我们将尽快为您发货！
+                `;
+
+                // 提示订单信息
+                alert(tipMessage);
+                
+                // 跳转到首页
+                window.location.href = 'index.html';
+            });
+        }
+
+        // 页面加载初始化
+        window.onload = function() {
+            // 初始化订单商品
+            initOrderGoods();
+            // 渲染订单商品列表
+            renderOrderGoods();
+            // 绑定地址选择事件
+            bindAddressEvents();
+            // 绑定支付按钮事件
+            bindPayEvent();
+        };
+    </script>
+</body>
+</html>

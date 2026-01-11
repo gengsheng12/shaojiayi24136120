@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的购物车 - 我的商城</title>
+    <!-- 引入Bootstrap样式 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 购物车商品项样式 */
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            /* 图片加载失败时显示背景色，提升体验 */
+            background-color: #f5f5f5;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .total-price {
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 完整导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">我的商城</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            商品分类
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="goods-list.html?category=all">全部商品</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=electronics">电子产品</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=clothes">服装鞋帽</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=home">家居用品</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="cart.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                            </svg>
+                            购物车
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">我的购物车</h2>
+
+        <!-- 购物车为空提示 -->
+        <div id="emptyCart" class="text-center py-5 d-none">
+            <p class="text-muted fs-5">您的购物车空空如也 😯</p>
+            <a href="goods-list.html?category=all" class="btn btn-primary">去逛逛</a>
+        </div>
+
+        <!-- 购物车商品列表 -->
+        <div id="cartList" class="mb-4">
+            <!-- 动态渲染商品 -->
+        </div>
+
+        <!-- 总价和结算区 -->
+        <div id="cartTotal" class="d-flex justify-content-between align-items-center border-top pt-3 mb-5 d-none">
+            <div>
+                <span class="fs-5">总计：</span>
+                <span class="total-price" id="totalAmount">¥0</span>
+            </div>
+            <button class="btn btn-success" id="checkoutBtn">去结算</button>
+        </div>
+    </div>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 1. 商品数据列表（替换为你的本地图片地址）
+        const goodsData = [
+            { id: 1, name: "XX品牌智能手机Pro", price: 3999, category: "electronics", img: "images/phone-pro.jpg", desc: "6.7英寸大屏，5000mAh电池" },
+            { id: 2, name: "超薄笔记本电脑14寸", price: 5999, category: "electronics", img: "images/laptop.jpg", desc: "16G内存+512G固态，金属机身" },
+            { id: 3, name: "纯棉宽松短袖T恤", price: 89, category: "clothes", img: "images/product2.jpg", desc: "100%棉，透气吸汗，多色可选" },
+            { id: 4, name: "夏季薄款牛仔裤", price: 199, category: "clothes", img: "images/jeans.jpg", desc: "修身版型，弹力面料" },
+            { id: 5, name: "纯棉四件套床上用品", price: 299, category: "home", img: "images/bedding.jpg", desc: "1.8m床适用，亲肤透气" },
+            { id: 6, name: "厨房不粘锅炒锅", price: 159, category: "home", img: "images/pan.jpg", desc: "无油烟，电磁炉燃气灶通用" },
+            { id: 7, name: "无线蓝牙耳机", price: 299, category: "electronics", img: "images/product1.jpg", desc: "降噪功能，续航8小时" },
+            { id: 8, name: "LED护眼台灯", price: 99, category: "home", img: "images/desk-lamp.jpg", desc: "三档调光，无频闪" }
+        ];
+
+        // 全局购物车数据（避免每次渲染重新生成）
+        let cartData = [];
+
+        // 2. 初始化：生成3个不重复的随机商品
+        function initCart() {
+            const tempList = [...goodsData];
+            cartData = [];
+            // 循环3次，每次随机选一个并移除，确保不重复
+            for (let i = 0; i < 3; i++) {
+                if (tempList.length === 0) break;
+                const randomIndex = Math.floor(Math.random() * tempList.length);
+                const selectedGoods = tempList.splice(randomIndex, 1)[0];
+                cartData.push({
+                    ...selectedGoods,
+                    quantity: 1
+                });
+            }
+        }
+
+        // 3. 渲染购物车（根据当前cartData渲染，不重新生成）
+        function renderCart() {
+            const cartListEl = document.getElementById('cartList');
+            const totalAmountEl = document.getElementById('totalAmount');
+            const emptyCartEl = document.getElementById('emptyCart');
+            const cartTotalEl = document.getElementById('cartTotal');
+            
+            // 清空原有内容
+            cartListEl.innerHTML = '';
+
+            // 判断购物车是否为空
+            if (cartData.length === 0) {
+                emptyCartEl.classList.remove('d-none');
+                cartTotalEl.classList.add('d-none');
+                return;
+            }
+
+            // 显示购物车和总价区
+            emptyCartEl.classList.add('d-none');
+            cartTotalEl.classList.remove('d-none');
+            
+            // 计算总价
+            let total = 0;
+
+            // 渲染每个商品
+            cartData.forEach(item => {
+                total += item.price * item.quantity;
+                cartListEl.innerHTML += `
+                    <div class="cart-item row align-items-center" data-id="${item.id}">
+                        <div class="col-md-2">
+                            <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                        </div>
+                        <div class="col-md-4">
+                            <h6>${item.name}</h6>
+                            <p class="text-muted small mb-0">单价：¥${item.price}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-outline-secondary quantity-btn decrease-btn" data-id="${item.id}">-</button>
+                                <input type="number" class="form-control text-center mx-2 quantity-input" value="${item.quantity}" min="1" data-id="${item.id}" style="width: 60px;">
+                                <button class="btn btn-outline-secondary quantity-btn increase-btn" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="text-primary item-subtotal" data-id="${item.id}">¥${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-sm btn-danger delete-btn" data-id="${item.id}">删除</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 更新总价显示
+            totalAmountEl.textContent = `¥${total.toFixed(2)}`;
+
+            // 绑定事件（数量修改、删除）
+            bindCartEvents();
+
+            // 调试日志
+            console.log("当前购物车商品数量：", cartData.length);
+            console.log("购物车商品：", cartData);
+        }
+
+        // 4. 绑定购物车操作事件
+        function bindCartEvents() {
+            // 数量增加
+            document.querySelectorAll('.increase-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const goodsId = parseInt(this.dataset.id);
+                    updateQuantity(goodsId, 1);
+                });
+            });
+
+            // 数量减少
+            document.querySelectorAll('.decrease-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const goodsId = parseInt(this.dataset.id);
+                    updateQuantity(goodsId, -1);
+                });
+            });
+
+            // 手动修改数量输入框
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const goodsId = parseInt(this.dataset.id);
+                    const newQty = Math.max(1, parseInt(this.value) || 1);
+                    const oldQty = cartData.find(item => item.id === goodsId).quantity;
+                    updateQuantity(goodsId, newQty - oldQty);
+                });
+            });
+
+            // 删除商品（核心修改：只删除，不重新生成）
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const goodsId = parseInt(this.dataset.id);
+                    // 过滤掉要删除的商品
+                    cartData = cartData.filter(item => item.id !== goodsId);
+                    // 重新渲染购物车（仅显示剩余商品）
+                    renderCart();
+                });
+            });
+        }
+
+        // 5. 更新商品数量
+        function updateQuantity(goodsId, change) {
+            const item = cartData.find(item => item.id === goodsId);
+            if (!item) return;
+
+            // 更新数量（最小为1）
+            item.quantity = Math.max(1, item.quantity + change);
+
+            // 更新小计
+            document.querySelector(`.item-subtotal[data-id="${goodsId}"]`).textContent = 
+                `¥${(item.price * item.quantity).toFixed(2)}`;
+
+            // 更新总价
+            const total = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('totalAmount').textContent = `¥${total.toFixed(2)}`;
+
+            // 更新输入框值
+            document.querySelector(`.quantity-input[data-id="${goodsId}"]`).value = item.quantity;
+        }
+
+        // 6. 绑定去结算按钮事件
+        function bindCheckoutEvent() {
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            checkoutBtn.addEventListener('click', function() {
+                // 1. 检查购物车是否为空
+                if (cartData.length === 0) {
+                    alert('您的购物车为空，无法结算！');
+                    return;
+                }
+
+                // 2. 将购物车数据保存到本地存储（供订单页面读取）
+                localStorage.setItem('cartToOrder', JSON.stringify(cartData));
+
+                // 3. 跳转到订单页面
+                window.location.href = 'order.html';
+            });
+        }
+
+        // 页面加载时初始化并渲染
+        window.onload = function() {
+            localStorage.clear(); 
+            initCart(); // 初始化生成3个随机商品
+            renderCart(); // 渲染初始购物车
+            bindCheckoutEvent(); // 绑定去结算事件
+        };
+    </script>
+</body>
+</html>

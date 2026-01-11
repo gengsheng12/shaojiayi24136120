@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>商品列表 - 乐享购</title>
+    <!-- 引入Bootstrap样式 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 商品卡片样式 */
+        .goods-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+        .goods-card:hover {
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .goods-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .goods-price {
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        /* 购物车数量角标 */
+        .cart-badge {
+            position: relative;
+        }
+        .cart-badge .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        /* 基础样式 */
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <!-- 品牌Logo和名称 -->
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="乐享购Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+                乐享购
+            </a>
+            <!-- 导航菜单 -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <!-- 首页入口 -->
+                    <li class="nav-item">
+                        <a class="nav-link active text-white" aria-current="page" href="index.html">首页</a>
+                    </li>
+                    <!-- 商品分类（分类ID通过data属性存储） -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            商品分类
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="goods-list.html?category=all" data-category-id="c0">全部商品</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=electronics" data-category-id="c1">电子产品</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=clothes" data-category-id="c2">服装鞋帽</a></li>
+                            <li><a class="dropdown-item" href="goods-list.html?category=home" data-category-id="c3">家居用品</a></li>
+                        </ul>
+                    </li>
+                    <!-- 商品搜索框 -->
+                    <li class="nav-item">
+                        <div class="input-group mt-2 mb-2 me-3" style="width: 280px;">
+                            <input type="text" class="form-control form-control-sm" placeholder="请输入商品名称搜索..." aria-label="搜索商品">
+                            <button class="btn btn-sm btn-light" type="button">
+                                <i class="bi bi-search"></i> 搜索
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+                <!-- 用户信息和购物车 -->
+                <ul class="navbar-nav">
+                    <!-- 登录/用户信息区域 -->
+                    <li class="nav-item me-3 d-flex align-items-center" id="userInfoArea">
+                        <!-- 未登录状态 -->
+                        <a href="login.html" class="btn btn-sm btn-outline-light">登录</a>
+                        <!-- 已登录状态（默认隐藏） -->
+                        <span class="text-white d-none" id="userNameDisplay">欢迎您</span>
+                        <!-- 退出按钮（默认隐藏） -->
+                        <a href="javascript:void(0)" class="btn btn-sm btn-outline-light ms-2 d-none" id="logoutBtn">退出</a>
+                    </li>
+                    <!-- 购物车 -->
+                    <li class="nav-item">
+                        <a class="nav-link cart-badge text-white" href="cart.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                            </svg>
+                            购物车
+                            <span class="badge bg-danger">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 商品列表区域 -->
+    <div class="container">
+        <h2 class="mb-4 text-primary" id="categoryTitle">全部商品</h2>
+        <div class="row" id="goodsList">
+            <!-- 商品由JS动态渲染 -->
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 计科241-24136120-邵嘉仪 - 乐享购商城</p>
+        </div>
+    </footer>
+
+    <!-- 登入状态处理以及商品内容 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ========== 登录状态处理 ==========
+            // 1. 获取DOM元素
+            const loginBtn = document.querySelector('#userInfoArea > a.btn-outline-light');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            const logoutBtn = document.getElementById('logoutBtn');
+            // 2. 读取登录信息（本地存储 + URL参数）
+            let loginUser = null;
+            const localUserStr = localStorage.getItem('loginUser');
+            // 优先读取本地存储
+            if (localUserStr) {
+                loginUser = JSON.parse(localUserStr);
+            } else {
+                // 读取URL参数（登录页跳转携带）
+                const urlParams = new URLSearchParams(window.location.search);
+                const urlUserName = urlParams.get('username');
+                if (urlUserName) {
+                    loginUser = { name: decodeURIComponent(urlUserName) };
+                }
+            }
+
+            // 3. 更新登录状态显示
+            if (loginUser) {
+                // 已登录
+                loginBtn.classList.add('d-none');
+                userNameDisplay.classList.remove('d-none');
+                logoutBtn.classList.remove('d-none');
+                userNameDisplay.textContent = `欢迎您，${loginUser.name || loginUser.username}`;
+            } else {
+                // 未登录
+                loginBtn.classList.remove('d-none');
+                userNameDisplay.classList.add('d-none');
+                logoutBtn.classList.add('d-none');
+            }
+
+            // 4. 退出登录功能
+            logoutBtn.addEventListener('click', function() {
+                localStorage.removeItem('loginUser');
+                alert('退出登录成功！');
+                window.location.href = 'login.html';
+            });
+            const goodsData = [
+                // 电子产品 (c1)
+                { 
+                    id: 1, 
+                    name: "XX品牌智能手机Pro", 
+                    intro: "旗舰级智能手机，大屏长续航", 
+                    price: 3999, 
+                    stock: 120, 
+                    categoryId: "c1", 
+                    img: "images/phone-pro.jpg", 
+                    desc: "6.7英寸大屏，5000mAh电池",
+                    features: "骁龙8 Gen3，120Hz高刷",
+                    origin: "广东深圳"
+                },
+                { 
+                    id: 2, 
+                    name: "超薄笔记本电脑14寸", 
+                    intro: "轻薄便携，高性能办公本", 
+                    price: 5999, 
+                    stock: 85, 
+                    categoryId: "c1", 
+                    img: "images/laptop.jpg", 
+                    desc: "16G内存+512G固态，金属机身",
+                    features: "酷睿i7，2K分辨率屏幕",
+                    origin: "上海"
+                },
+                // 服装鞋帽 (c2)
+                { 
+                    id: 3, 
+                    name: "纯棉宽松短袖T恤", 
+                    intro: "舒适透气，日常百搭", 
+                    price: 89, 
+                    stock: 350, 
+                    categoryId: "c2", 
+                    img: "images/product2.jpg", 
+                    desc: "100%棉，透气吸汗，多色可选",
+                    color: "白/黑/蓝/灰",
+                    size: "M/L/XL/XXL"
+                },
+                { 
+                    id: 4, 
+                    name: "夏季薄款牛仔裤", 
+                    intro: "轻薄修身，夏季必备", 
+                    price: 199, 
+                    stock: 210, 
+                    categoryId: "c2", 
+                    img: "images/jeans.jpg", 
+                    desc: "修身版型，弹力面料",
+                    color: "浅蓝/深蓝",
+                    size: "28/29/30/31/32"
+                },
+                // 家居用品 (c3)
+                { 
+                    id: 5, 
+                    name: "纯棉四件套床上用品", 
+                    intro: "亲肤纯棉，柔软舒适", 
+                    price: 299, 
+                    stock: 180, 
+                    categoryId: "c3", 
+                    img: "images/bedding.jpg", 
+                    desc: "1.8m床适用，亲肤透气",
+                    color: "浅灰/米色/浅蓝",
+                    material: "100%纯棉"
+                },
+                { 
+                    id: 6, 
+                    name: "厨房不粘锅炒锅", 
+                    intro: "不粘易清洗，少油烟", 
+                    price: 159, 
+                    stock: 240, 
+                    categoryId: "c3", 
+                    img: "images/pan.jpg", 
+                    desc: "无油烟，电磁炉燃气灶通用",
+                    material: "麦饭石涂层，铝合金基材",
+                    size: "32cm"
+                },
+                // 补充商品
+                { 
+                    id: 7, 
+                    name: "无线蓝牙耳机", 
+                    intro: "降噪长续航，无感佩戴", 
+                    price: 299, 
+                    stock: 300, 
+                    categoryId: "c1", 
+                    img: "images/product1.jpg", 
+                    desc: "降噪功能，续航8小时",
+                    features: "蓝牙5.3，IP54防水",
+                    origin: "广东东莞"
+                },
+                { 
+                    id: 8, 
+                    name: "LED护眼台灯", 
+                    intro: "多档调光，保护视力", 
+                    price: 99, 
+                    stock: 190, 
+                    categoryId: "c3", 
+                    img: "images/desk-lamp.jpg", 
+                    desc: "三档调光，无频闪",
+                    features: "触摸调光，定时关闭",
+                    origin: "浙江宁波"
+                }
+            ];
+
+            // 2. 获取URL分类参数
+            function getUrlParam(name) {
+                const searchParams = new URLSearchParams(window.location.search);
+                return searchParams.get(name) || "all";
+            }
+
+            // 3. 渲染商品列表
+            function renderGoods() {
+                const category = getUrlParam("category");
+                const categoryTitle = document.getElementById("categoryTitle");
+                const goodsList = document.getElementById("goodsList");
+                const categoryMap = {
+                    all: "全部商品",
+                    electronics: "电子产品",
+                    clothes: "服装鞋帽",
+                    home: "家居用品"
+                };
+                categoryTitle.textContent = categoryMap[category] || "全部商品";
+                // 筛选商品
+                const filteredGoods = category === "all" 
+                    ? goodsData 
+                    : goodsData.filter(item => {
+                        const catIdMap = {
+                            electronics: "c1",
+                            clothes: "c2",
+                            home: "c3"
+                        };
+                        return item.categoryId === catIdMap[category];
+                    });
+
+                // 无商品提示
+                if (filteredGoods.length === 0) {
+                    goodsList.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <p class="text-muted fs-5">暂无该分类商品</p>
+                        </div>
+                    `;
+                    return;
+                }
+                let goodsHtml = "";
+                filteredGoods.forEach(goods => {
+                    goodsHtml += `
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="goods-card bg-white" 
+                                 data-id="${goods.id}" 
+                                 data-category-id="${goods.categoryId}">
+                                <!-- 商品图片（点击跳转详情页） -->
+                                <img src="${goods.img}" 
+                                     alt="${goods.name}" 
+                                     class="goods-img"
+                                     onclick="window.location.href='detail.html?id=${goods.id}'">
+                                <h5 class="mt-2 text-dark">${goods.name}</h5>
+                                <p class="text-muted small mb-1">${goods.intro}</p>
+                                <p class="goods-price mb-1">¥${goods.price}</p>
+                                <p class="text-muted small mb-2">库存：${goods.stock}件</p>
+                                <p class="text-muted small mb-3">${goods.desc}</p>
+                                <!-- 加入购物车按钮 -->
+                                <button class="btn btn-sm btn-primary add-to-cart w-100" 
+                                        data-id="${goods.id}"
+                                        data-name="${goods.name}"
+                                        data-price="${goods.price}">
+                                    <i class="bi bi-cart-plus"></i> 加入购物车
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                goodsList.innerHTML = goodsHtml;
+                // 绑定加入购物车事件
+                bindAddToCartEvent();
+            }
+            function bindAddToCartEvent() {
+                const addButtons = document.querySelectorAll('.add-to-cart');
+                addButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        if (!loginUser) {
+                            alert('请先登录后再加入购物车！');
+                            window.location.href = 'login.html';
+                            return;
+                        }
+                        // 获取商品信息
+                        const goodsId = this.dataset.id;
+                        const goodsName = this.dataset.name;
+                        const goodsPrice = this.dataset.price;
+
+                        // 提示成功
+                        alert(`✅ 已将【${goodsName}】加入购物车！`);
+
+                        // 保存到本地购物车
+                        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                        const existingGoods = cart.find(item => item.id === goodsId);
+                        
+                        if (existingGoods) {
+                            existingGoods.quantity += 1;
+                        } else {
+                            cart.push({
+                                id: goodsId,
+                                name: goodsName,
+                                price: goodsPrice,
+                                quantity: 1
+                            });
+                        }
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                    });
+                });
+            }
+            renderGoods();
+        });
+    </script>
+</body>
+</html>
